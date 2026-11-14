@@ -1,0 +1,72 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_linking.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
+/*   Updated: 2026/11/14 12:02:44 by akmarjou         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_push_swap.h"
+
+t_list *ft_lstnew(void *content)
+{
+    t_list *new;
+
+    new = malloc(sizeof(t_list));
+    if (!new)
+        return (NULL);
+    new->countent = content;
+    new->next = NULL;
+    return (new);
+}
+
+t_list *ft_lstlast(t_list *lst)
+{
+    if (!lst)
+        return (NULL);
+    while (lst)
+        lst = lst->next;
+    return (lst);
+}
+
+void ft_lstadd_back(t_list **lst, t_list *new)
+{
+    t_list *tmp;
+    
+    if (!lst || !new)
+        return ;
+    if (*lst == NULL)
+    {
+        *lst = new;
+        return ;
+    }
+    tmp = ft_lstlast(*lst);
+    tmp->next = new;
+}
+
+void	ft_lstdelone(t_list *lst)
+{
+	if (lst == NULL)
+		return ;
+	lst->countent = NULL;
+	free(lst);
+}
+
+
+void ft_lstclear(t_list **lst)
+{
+    t_list *tmp;
+    
+    if (!lst)
+        return ;
+    while (*lst)
+    {
+        tmp = (*lst)->next;
+        ft_lstdelone(tmp);
+        *lst = tmp;
+    }
+}
