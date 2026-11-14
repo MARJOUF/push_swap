@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/14 12:02:44 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/14 20:06:11 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,5 @@ void ft_lstclear(t_list **lst)
         ft_lstdelone(tmp);
         *lst = tmp;
     }
+    write(2, "Error", 5);
 }

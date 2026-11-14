@@ -6,15 +6,17 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/14 12:02:05 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/14 18:45:45 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PUSH_SWAP_H
 # define FT_PUSH_SWAP_H
 
+#include "ft_printf.h"
 #include <unistd.h>
 #include <stdlib.h>
+#include <limits.h>
 
 ////////// struct for linked_list /////////
 
@@ -27,6 +29,14 @@ typedef struct t_link_list
 } t_list;
 
 /////////////////////////////////////////
+typedef struct t_strategy
+{
+    int simple;
+    int medium;
+    int complex;
+    int adaptive;
+    int bench;
+} t_st;
 
 t_list *ft_lstnew(void *content);
 t_list *ft_lstlast(t_list *lst);
