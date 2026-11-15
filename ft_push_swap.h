@@ -6,14 +6,13 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/14 18:45:45 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/15 17:19:29 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PUSH_SWAP_H
 # define FT_PUSH_SWAP_H
 
-#include "ft_printf.h"
 #include <unistd.h>
 #include <stdlib.h>
 #include <limits.h>
@@ -40,9 +39,10 @@ typedef struct t_strategy
 
 t_list *ft_lstnew(void *content);
 t_list *ft_lstlast(t_list *lst);
-void ft_lstadd_back(t_list **lst, t_list *new);
+void    ft_lstadd_back(t_list **lst, t_list *new);
 void	ft_lstdelone(t_list *lst);
-void ft_lstclear(t_list **lst);
+void    ft_lstclear(t_list **lst);
+int     ft_atoi_safe(const char *str, int *out);
 
 /////////////////////////////////////////
 #endif
