@@ -6,12 +6,12 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 19:55:08 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/15 17:18:24 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/15 19:00:53 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
-#include <stdio.h>
+
 
 int ft_chacke_overflow(int sign, long result)
 {

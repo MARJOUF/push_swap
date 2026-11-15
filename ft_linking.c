@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/14 20:06:11 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/15 19:21:41 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ t_list *ft_lstnew(void *content)
     return (new);
 }
 
-t_list *ft_lstlast(t_list *lst)
+t_list	*ft_lstlast(t_list *lst)
 {
-    if (!lst)
-        return (NULL);
-    while (lst)
-        lst = lst->next;
-    return (lst);
+	if (lst == NULL)
+		return (NULL);
+	while (lst->next != NULL)
+		lst = lst->next;
+	return (lst);
 }
 
 void ft_lstadd_back(t_list **lst, t_list *new)
@@ -42,10 +42,13 @@ void ft_lstadd_back(t_list **lst, t_list *new)
     if (*lst == NULL)
     {
         *lst = new;
+        printf("1 -> %d\n", *(int *)(*lst)->countent);
         return ;
     }
     tmp = ft_lstlast(*lst);
     tmp->next = new;
+    printf("2 -> %d\n", *(int *)(*lst)->countent);
+    printf("3 -> %d\n", *(int *)(*lst)->countent);
 }
 
 void	ft_lstdelone(t_list *lst)
