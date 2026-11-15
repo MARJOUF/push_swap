@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/15 18:51:04 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/15 20:13:23 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,6 @@ int     ft_atoi_safe(const char *str, int *out);
 
 /////////////////////////////////////////
 
-int ft_get_nmbr(char *av[], int ac, int i);
+void ft_get_nmbr(char *av[], int ac, int i);
 
 #endif

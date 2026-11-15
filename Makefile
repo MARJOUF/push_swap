@@ -1,7 +1,8 @@
 NAME = push_swap.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRCS = ft_push_swap.c ft_linking.c 
+SRCS = ft_push_swap.c ft_linking.c ft_get_nmbr.c \
+	ft_validation.c
 
 OBJ = $(SRCS:.c=.o)
 

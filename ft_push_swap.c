@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:36 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/15 18:51:11 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/15 20:21:58 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,6 @@ int main(int ac, char *av[])
 {
     int i;
     t_st st;
-    t_list *head;
     
     if (ac > 1)
     {

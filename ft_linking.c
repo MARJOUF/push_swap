@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/15 19:21:41 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/15 20:12:20 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,35 +42,31 @@ void ft_lstadd_back(t_list **lst, t_list *new)
     if (*lst == NULL)
     {
         *lst = new;
-        printf("1 -> %d\n", *(int *)(*lst)->countent);
         return ;
     }
     tmp = ft_lstlast(*lst);
     tmp->next = new;
-    printf("2 -> %d\n", *(int *)(*lst)->countent);
-    printf("3 -> %d\n", *(int *)(*lst)->countent);
 }
 
-void	ft_lstdelone(t_list *lst)
-{
-	if (lst == NULL)
-		return ;
-	lst->countent = NULL;
-	free(lst);
-}
-
-
-void ft_lstclear(t_list **lst)
-{
-    t_list *tmp;
-    
-    if (!lst)
-        return ;
-    while (*lst)
+    void	ft_lstdelone(t_list *lst)
     {
-        tmp = (*lst)->next;
-        ft_lstdelone(tmp);
-        *lst = tmp;
+        if (lst == NULL)
+            return ;
+        free(lst->countent);
+        free(lst);
     }
-    write(2, "Error", 5);
-}
+
+
+    void ft_lstclear(t_list **lst)
+    {
+        t_list *tmp;
+        
+        if (!lst)
+            return ;
+        while (*lst)
+        {
+            tmp = (*lst)->next;
+            ft_lstdelone(*lst);
+            *lst = tmp;
+        }
+    }
