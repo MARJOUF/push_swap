@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:58:32 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 10:59:59 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 11:02:46 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,10 @@ void ft_get_nmbr(char ***arr, int j)
             k++;
         }
         i++;
+    }
+    while (head)
+    {
+        ft_printf("node ->%d\n", *(int *)head->countent);
+        head = head->next;
     }
 }
