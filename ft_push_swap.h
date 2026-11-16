@@ -6,13 +6,14 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/15 20:13:23 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 09:50:01 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PUSH_SWAP_H
 # define FT_PUSH_SWAP_H
 
+#include "../ft_printf/ft_printf.h"
 #include <unistd.h>
 #include <stdlib.h>
 #include <limits.h>

@@ -6,12 +6,12 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:36 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/15 20:21:58 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 09:52:14 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
-#include <stdio.h>
+
 void ft_all_zero(t_st *st)
 {
     st->simple = 0;
@@ -68,7 +68,7 @@ int main(int ac, char *av[])
         while (i < 3 && av[i][0] == '-' && av[i][0] == '-')
         {
             if (!ft_valid_flags(av[i], &st))
-                return (write(1, "Error", 5));
+                return (ft_printf("Error"));
             i++;
         }
         ft_get_nmbr(av, ac, i);
