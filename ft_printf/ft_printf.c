@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:29:06 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/11 09:54:55 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:02:05 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,12 +56,4 @@ int	ft_printf(const char *format, ...)
 	count = ft_read_format(format, arg);
 	va_end(arg);
 	return (count);
-}
-#include <stdio.h>
-int main()
-{
-	printf("%d", ft_printf("%s %k", "fdhjkhsjdkhfujhsjkdhf"));
-	printf("\n");
-	printf("%d", printf("%s %k", "fdhjkhsjdkhfujhsjkdhf"));
-	printf("\n");
 }

@@ -6,12 +6,11 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:58:32 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 09:59:10 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:59:59 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
-#include <stdio.h>
 
 void ft_free(t_list *head)
 {
@@ -20,27 +19,35 @@ void ft_free(t_list *head)
     return ;
 }
 
-void ft_get_nmbr(char *av[], int ac, int i)
+void ft_get_nmbr(char ***arr, int j)
 {
     t_list  *node;
     t_list  *head;
     int     *value;
     int     a;
+    int     i;
+    int     k;
 
     head = NULL;
-    while (i < ac)
+    i = 0;
+    while (i < j)
     {
-        a = 0;
-        if (!ft_atoi_safe(av[i], &a))
-            return (ft_free(head));
-        value = malloc(sizeof(int));
-        if (!value)
-            return (ft_free(head));
-        *value = a;
-        node = ft_lstnew(value);
-        if (!node)
-            return (ft_free(head));
-        ft_lstadd_back(&head, node);
+        k = 0;
+        while (arr[i][k])
+        {
+            a = 0;
+            if (!ft_atoi_safe(arr[i][k], &a))
+                return (ft_free(head));
+            value = malloc(sizeof(int));
+            if (!value)
+                return (ft_free(head));
+            *value = a;
+            node = ft_lstnew(value);
+            if (!node)
+                return (ft_free(head));
+            ft_lstadd_back(&head, node);
+            k++;
+        }
         i++;
     }
 }

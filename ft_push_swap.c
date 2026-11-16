@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:36 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 09:52:14 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:59:20 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,24 @@ int ft_valid_flags(char *str, t_st *st)
     return (1);
 }
 
+void ft_get_split(char *av[], int ac, int i)
+{
+    char ***arr;
+    int j;
+
+    j = 0;
+    arr = malloc(sizeof(char **) * (ac + 1));
+    if (!arr)
+        return ;
+    while (i < ac)
+    {
+        arr[j] = ft_split(av[i], ' ');
+        j++;
+        i++;
+    }
+    ft_get_nmbr(arr, j);
+}
+
 int main(int ac, char *av[])
 {
     int i;
@@ -71,12 +89,6 @@ int main(int ac, char *av[])
                 return (ft_printf("Error"));
             i++;
         }
-        ft_get_nmbr(av, ac, i);
+        ft_get_split(av, ac, i);
     }
 }
-
-// printf("simple -> %d\n", st.simple);
-// printf("medium -> %d\n", st.medium);
-// printf("complex -> %d\n", st.complex);
-// printf("adaptive -> %d\n", st.adaptive);
-// printf("bench -> %d\n", st.bench);
