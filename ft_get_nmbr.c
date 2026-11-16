@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:58:32 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 14:57:31 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 19:15:45 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,45 @@ void ft_free(t_stacka *head)
     return ;
 }
 
-void ft_get_nmbr(char ***arr, int j)
+int ft_chacke_dep(t_stacka *head)
+{
+    t_stacka *tmp;
+    t_stacka *a;
+    
+    tmp = head;
+    while (tmp)
+    {
+        a = tmp->next;
+        while (a)
+        {
+            if (*a->countent == *tmp->countent)
+                return (0);
+            a = a->next;
+        }
+        tmp = tmp->next;
+    }
+    return (1);
+}
+
+t_stacka *ft_fill_the_stack(int a, t_stacka *head)
 {
     t_stacka  *node;
-    t_stacka  *head;
     int     *value;
+
+    value = malloc(sizeof(int));
+    if (!value)
+        return (0);
+    *value = a;
+    node = ft_lstnew(value);
+    if (!node)
+        return (0);
+    ft_lstadd_back(&head, node);
+    return (head);
+}
+
+void ft_get_nmbr(char ***arr, int j)
+{
+    t_stacka  *head;
     int     a;
     int     i;
     int     k;
@@ -38,21 +72,13 @@ void ft_get_nmbr(char ***arr, int j)
             a = 0;
             if (!ft_atoi_safe(arr[i][k], &a))
                 return (ft_free(head));
-            value = malloc(sizeof(int));
-            if (!value)
+            head = ft_fill_the_stack(a, head);
+            if (!head)
                 return (ft_free(head));
-            *value = a;
-            node = ft_lstnew(value);
-            if (!node)
-                return (ft_free(head));
-            ft_lstadd_back(&head, node);
             k++;
         }
         i++;
     }
-    while (head)
-    {
-        ft_printf("node ->%d\n", *(int *)head->countent);
-        head = head->next;
-    }
+    if (!ft_chacke_dep(head))
+        return (ft_free(head));
 }

@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 14:56:35 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 15:19:23 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,25 +48,25 @@ void ft_lstadd_back(t_stacka **lst, t_stacka *new)
     tmp->next = new;
 }
 
-    void	ft_lstdelone(t_stacka *lst)
-    {
-        if (lst == NULL)
-            return ;
-        free(lst->countent);
-        free(lst);
-    }
+void	ft_lstdelone(t_stacka *lst)
+{
+    if (lst == NULL)
+        return ;
+    free(lst->countent);
+    free(lst);
+}
 
 
-    void ft_lstclear(t_stacka **lst)
-    {
-        t_stacka *tmp;
+void ft_lstclear(t_stacka **lst)
+{
+    t_stacka *tmp;
         
-        if (!lst)
-            return ;
-        while (*lst)
-        {
-            tmp = (*lst)->next;
-            ft_lstdelone(*lst);
-            *lst = tmp;
-        }
+    if (!lst)
+        return ;
+    while (*lst)
+    {
+        tmp = (*lst)->next;
+        ft_lstdelone(*lst);
+        *lst = tmp;
     }
+}
