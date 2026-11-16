@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 10:58:10 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 14:56:15 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,11 @@
 
 typedef struct t_link_list
 {
-    void *countent;
-    void *index;
+    int *countent;
+    int *index;
     struct t_link_list *next;
     
-} t_list;
+} t_stacka;
 
 /////////////////////////////////////////
 typedef struct t_strategy
@@ -38,11 +38,11 @@ typedef struct t_strategy
     int bench;
 } t_st;
 
-t_list *ft_lstnew(void *content);
-t_list *ft_lstlast(t_list *lst);
-void    ft_lstadd_back(t_list **lst, t_list *new);
-void	ft_lstdelone(t_list *lst);
-void    ft_lstclear(t_list **lst);
+t_stacka *ft_lstnew(int *content);
+t_stacka *ft_lstlast(t_stacka *lst);
+void    ft_lstadd_back(t_stacka **lst, t_stacka *new);
+void	ft_lstdelone(t_stacka *lst);
+void    ft_lstclear(t_stacka **lst);
 int     ft_atoi_safe(const char *str, int *out);
 
 /////////////////////////////////////////

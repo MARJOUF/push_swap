@@ -6,17 +6,17 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/15 20:12:20 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 14:56:35 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
 
-t_list *ft_lstnew(void *content)
+t_stacka *ft_lstnew(int *content)
 {
-    t_list *new;
+    t_stacka *new;
 
-    new = malloc(sizeof(t_list));
+    new = malloc(sizeof(t_stacka));
     if (!new)
         return (NULL);
     new->countent = content;
@@ -24,7 +24,7 @@ t_list *ft_lstnew(void *content)
     return (new);
 }
 
-t_list	*ft_lstlast(t_list *lst)
+t_stacka	*ft_lstlast(t_stacka *lst)
 {
 	if (lst == NULL)
 		return (NULL);
@@ -33,9 +33,9 @@ t_list	*ft_lstlast(t_list *lst)
 	return (lst);
 }
 
-void ft_lstadd_back(t_list **lst, t_list *new)
+void ft_lstadd_back(t_stacka **lst, t_stacka *new)
 {
-    t_list *tmp;
+    t_stacka *tmp;
     
     if (!lst || !new)
         return ;
@@ -48,7 +48,7 @@ void ft_lstadd_back(t_list **lst, t_list *new)
     tmp->next = new;
 }
 
-    void	ft_lstdelone(t_list *lst)
+    void	ft_lstdelone(t_stacka *lst)
     {
         if (lst == NULL)
             return ;
@@ -57,9 +57,9 @@ void ft_lstadd_back(t_list **lst, t_list *new)
     }
 
 
-    void ft_lstclear(t_list **lst)
+    void ft_lstclear(t_stacka **lst)
     {
-        t_list *tmp;
+        t_stacka *tmp;
         
         if (!lst)
             return ;

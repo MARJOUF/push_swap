@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:36 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 11:19:04 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 12:59:06 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,6 @@ int ft_valid_flags(char *str, t_st *st)
         st->complex = 1;
     else if (ft_strcmp(&str[i], "--adaptive") == 0)
         st->adaptive = 1;
-    else if (ft_strcmp(&str[i], "--bench") == 0)
-        st->bench = 1;
     else
         return (0);
     return (1);

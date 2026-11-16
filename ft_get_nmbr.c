@@ -6,13 +6,13 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:58:32 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 11:02:46 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/16 14:57:31 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
 
-void ft_free(t_list *head)
+void ft_free(t_stacka *head)
 {
     ft_lstclear(&head);
     ft_printf("Error");
@@ -21,8 +21,8 @@ void ft_free(t_list *head)
 
 void ft_get_nmbr(char ***arr, int j)
 {
-    t_list  *node;
-    t_list  *head;
+    t_stacka  *node;
+    t_stacka  *head;
     int     *value;
     int     a;
     int     i;
