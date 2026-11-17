@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 14:00:16 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/17 18:37:30 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ typedef struct t_link_list
 
 /////////////////////////////////////////
 
-////////// STACK A /////////
+////////// STACK B /////////
 
 typedef struct t_link_stackb
 {
@@ -79,6 +79,10 @@ unsigned int	ft_lstsize_stackb(t_stackb *lst);
 void ft_operation_sa(t_stacka *head);
 void ft_operation_sb(t_stackb *head);
 void ft_operation_ss(t_stacka *heada, t_stackb *headb);
-void ft_operation_pa(t_stacka *heada, t_stackb *headb);
+t_stacka *ft_operation_pa(t_stacka *heada, t_stackb *headb);
+void	ft_lstadd_front_stacka(t_stacka **lst, t_stacka *new);
+void	ft_lstadd_front_stackb(t_stackb **lst, t_stackb *new);
+t_stackb *ft_operation_pb(t_stacka *heada, t_stackb *headb);
+
 
 #endif

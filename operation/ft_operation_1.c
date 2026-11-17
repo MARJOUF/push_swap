@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 11:56:41 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 14:10:59 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/17 18:21:01 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,24 @@ void ft_operation_ss(t_stacka *heada, t_stackb *headb)
     ft_operation_sb(headb);
 }
 
-void ft_operation_pa(t_stacka *heada, t_stackb *headb)
+t_stacka *ft_operation_pa(t_stacka *heada, t_stackb *headb)
 {
     t_stacka *new;
     
     if (ft_lstsize_stackb(headb) == 0)
-        return ;
-    new = ft_lstnew(*headb->countent);
-        
+        return (heada);
+    new = ft_lstnew(headb->countent);
+    ft_lstadd_front_stacka(&heada, new);
+    return (heada);
+}
+
+t_stackb *ft_operation_pb(t_stacka *heada, t_stackb *headb)
+{
+    t_stackb *new;
+    
+    if (ft_lstsize_stacka(heada) == 0)
+        return (headb);
+    new = ft_lstnew_1(heada->countent);
+    ft_lstadd_front_stackb(&headb, new);
+    return (headb);
 }

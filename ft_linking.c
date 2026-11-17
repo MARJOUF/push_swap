@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 15:19:23 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/17 17:57:48 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,18 @@ t_stacka *ft_lstnew(int *content)
     t_stacka *new;
 
     new = malloc(sizeof(t_stacka));
+    if (!new)
+        return (NULL);
+    new->countent = content;
+    new->next = NULL;
+    return (new);
+}
+
+t_stackb *ft_lstnew_1(int *content)
+{
+    t_stackb *new;
+
+    new = malloc(sizeof(t_stackb));
     if (!new)
         return (NULL);
     new->countent = content;
