@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:36 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 12:59:06 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/17 11:17:31 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,14 @@ void ft_get_split(char *av[], int ac, int i)
     while (i < ac)
     {
         arr[j] = ft_split(av[i], ' ');
+        if (!arr[j][0])
+        {
+            while (j > 0)
+				free(arr[--j]);
+			free(arr);
+            ft_printf("Error\n");
+            return ;
+        }
         j++;
         i++;
     }

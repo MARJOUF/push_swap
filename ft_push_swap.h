@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/16 14:56:15 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/17 10:39:04 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,5 +50,15 @@ int     ft_atoi_safe(const char *str, int *out);
 void    ft_get_nmbr(char ***arr, int j);
 char	**ft_split(char const *s, char c);
 void    ft_get_split(char *av[], int ac, int i);
+
+/////////////////////////////////////////////////
+
+void ft_strategy(t_stacka *head);
+
+///////////////////////////////////
+
+void ft_strategy_simple(t_stacka *head);
+
+//////////////////////////////////////////////
 
 #endif
