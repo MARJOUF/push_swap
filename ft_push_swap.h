@@ -6,19 +6,19 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 10:39:04 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/17 14:00:16 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PUSH_SWAP_H
 # define FT_PUSH_SWAP_H
 
-#include "../ft_printf/ft_printf.h"
+#include "ft_printf/ft_printf.h"
 #include <unistd.h>
 #include <stdlib.h>
 #include <limits.h>
 
-////////// struct for linked_list /////////
+////////// STACK A /////////
 
 typedef struct t_link_list
 {
@@ -29,6 +29,19 @@ typedef struct t_link_list
 } t_stacka;
 
 /////////////////////////////////////////
+
+////////// STACK A /////////
+
+typedef struct t_link_stackb
+{
+    int *countent;
+    int *index;
+    struct t_link_stackb *next;
+    
+} t_stackb;
+
+/////////////// NODES /////////////////
+
 typedef struct t_strategy
 {
     int simple;
@@ -55,10 +68,17 @@ void    ft_get_split(char *av[], int ac, int i);
 
 void ft_strategy(t_stacka *head);
 
-///////////////////////////////////
+//////////// STRATEGY //////////////
 
 void ft_strategy_simple(t_stacka *head);
 
-//////////////////////////////////////////////
+////////////// OPERATIONS ///////////////////
+
+unsigned int	ft_lstsize_stacka(t_stacka *lst);
+unsigned int	ft_lstsize_stackb(t_stackb *lst);
+void ft_operation_sa(t_stacka *head);
+void ft_operation_sb(t_stackb *head);
+void ft_operation_ss(t_stacka *heada, t_stackb *headb);
+void ft_operation_pa(t_stacka *heada, t_stackb *headb);
 
 #endif

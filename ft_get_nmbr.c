@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:58:32 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 11:06:27 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/17 13:30:07 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int ft_chacke_dep(t_stacka *head)
         }
         tmp = tmp->next;
     }
+    ft_operation_sa(head);
     // ft_strategy(head);
     return (1);
 }
@@ -82,9 +83,4 @@ void ft_get_nmbr(char ***arr, int j)
     }
     if (!ft_chacke_dep(head))
         return (ft_free(head));
-    while (head)
-    {
-        ft_printf("-> %d\n", *head->countent);
-        head = head->next;
-    }
 }
