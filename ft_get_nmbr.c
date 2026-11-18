@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:58:32 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/18 15:52:27 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/18 16:15:08 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ void ft_free(t_stack *head)
 int ft_chacke_dep(t_stack *stacka)
 {
     t_stack *tmp;
-    t_stack *stackb;
     t_stack *a;
     
     tmp = stacka;
