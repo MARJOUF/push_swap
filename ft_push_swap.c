@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:36 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/18 14:40:51 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/18 15:52:44 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int main(int ac, char *av[])
             i++;
         }
         if (strategy > 1)
-                return (ft_printf("Error"));
+                return (ft_printf("Error\n"));
         ft_get_split(av, ac, i);
     }
 }
