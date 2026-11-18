@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:58:32 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/18 11:19:37 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/18 15:14:31 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void ft_free(t_stack *head)
 int ft_chacke_dep(t_stack *stacka)
 {
     t_stack *tmp;
-    // t_stack *stackb;
+    t_stack *stackb;
     t_stack *a;
     
     tmp = stacka;
@@ -37,25 +37,6 @@ int ft_chacke_dep(t_stack *stacka)
         }
         tmp = tmp->next;
     }
-    // int *g = malloc(sizeof(int));
-    // *g = 10;
-    // stackb = ft_lstnew(g);
-    // int *i = malloc(sizeof(int));
-    // *i = 20;
-    // stackb->next = ft_lstnew(i);
-    // // ft_operation_sb(&stackb);
-    // // ft_operation_sa(&stacka);
-    // ft_operation_pb(&stacka, &stackb);
-    // while (stackb)
-    // {
-    //     ft_printf("stackb -> %d\n", *stackb->countent);
-    //     stackb = stackb->next;
-    // }
-    // while (stacka)
-    // {
-    //     ft_printf("stacka -> %d\n", *stacka->countent);
-    //     stacka = stacka->next;
-    // }
     return (1);
 }
 

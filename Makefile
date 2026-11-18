@@ -8,7 +8,7 @@ SRCS = ft_push_swap.c ft_linking.c ft_get_nmbr.c \
 	ft_printf/ft_putchar.c ft_printf/ft_putstr.c \
 	ft_printf/ft_strlen.c \
 	operation/ft_operation_1.c operation/ft_operation_stacks_size.c \
-	operation/ft_operation_2.c
+	operation/ft_operation_2.c operation/ft_operation_3.c
 
 OBJ = $(SRCS:.c=.o)
 

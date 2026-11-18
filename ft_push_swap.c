@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:36 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 11:17:31 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/18 14:40:51 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,16 +91,16 @@ int main(int ac, char *av[])
     {
         ft_all_zero(&st);
         i = 1;
-        while (i < 3 && av[i][0] == '-' && av[i][0] == '-')
+        while (i < ac && av[i][0] == '-' && av[i][1] == '-')
         {
             if (ft_strcmp(av[i], "--bench") == 0)
                 st.bench = 1;
             else
                 strategy += ft_valid_flags(av[i], &st);
-            if (strategy > 1)
-                return (ft_printf("Error"));
             i++;
         }
+        if (strategy > 1)
+                return (ft_printf("Error"));
         ft_get_split(av, ac, i);
     }
 }
