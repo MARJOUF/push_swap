@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:17:51 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 18:37:30 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/18 11:15:24 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include <stdlib.h>
 #include <limits.h>
 
-////////// STACK A /////////
+////////// STACK /////////
 
 typedef struct t_link_list
 {
@@ -26,20 +26,9 @@ typedef struct t_link_list
     int *index;
     struct t_link_list *next;
     
-} t_stacka;
+} t_stack;
 
 /////////////////////////////////////////
-
-////////// STACK B /////////
-
-typedef struct t_link_stackb
-{
-    int *countent;
-    int *index;
-    struct t_link_stackb *next;
-    
-} t_stackb;
-
 /////////////// NODES /////////////////
 
 typedef struct t_strategy
@@ -51,11 +40,11 @@ typedef struct t_strategy
     int bench;
 } t_st;
 
-t_stacka *ft_lstnew(int *content);
-t_stacka *ft_lstlast(t_stacka *lst);
-void    ft_lstadd_back(t_stacka **lst, t_stacka *new);
-void	ft_lstdelone(t_stacka *lst);
-void    ft_lstclear(t_stacka **lst);
+t_stack *ft_lstnew(int *content);
+t_stack *ft_lstlast(t_stack *lst);
+void    ft_lstadd_back(t_stack **lst, t_stack *new);
+void	ft_lstdelone(t_stack *lst);
+void    ft_lstclear(t_stack **lst);
 int     ft_atoi_safe(const char *str, int *out);
 
 /////////////////////////////////////////
@@ -66,23 +55,21 @@ void    ft_get_split(char *av[], int ac, int i);
 
 /////////////////////////////////////////////////
 
-void ft_strategy(t_stacka *head);
+void ft_strategy(t_stack *head);
 
 //////////// STRATEGY //////////////
 
-void ft_strategy_simple(t_stacka *head);
+void ft_strategy_simple(t_stack *head);
 
 ////////////// OPERATIONS ///////////////////
 
-unsigned int	ft_lstsize_stacka(t_stacka *lst);
-unsigned int	ft_lstsize_stackb(t_stackb *lst);
-void ft_operation_sa(t_stacka *head);
-void ft_operation_sb(t_stackb *head);
-void ft_operation_ss(t_stacka *heada, t_stackb *headb);
-t_stacka *ft_operation_pa(t_stacka *heada, t_stackb *headb);
-void	ft_lstadd_front_stacka(t_stacka **lst, t_stacka *new);
-void	ft_lstadd_front_stackb(t_stackb **lst, t_stackb *new);
-t_stackb *ft_operation_pb(t_stacka *heada, t_stackb *headb);
+unsigned int	ft_lstsize_stack(t_stack *lst);
+void ft_operation_sa(t_stack **head);
+void ft_operation_sb(t_stack **head);
+void ft_operation_ss(t_stack **heada, t_stack **headb);
+void ft_operation_pa(t_stack **heada, t_stack **headb);
+void	ft_lstadd_front_stack(t_stack **lst, t_stack *new);
+void ft_operation_pb(t_stack **heada, t_stack **headb);
 
 
 #endif

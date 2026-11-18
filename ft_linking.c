@@ -6,17 +6,17 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:42:26 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 17:57:48 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/18 10:15:10 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
 
-t_stacka *ft_lstnew(int *content)
+t_stack *ft_lstnew(int *content)
 {
-    t_stacka *new;
+    t_stack *new;
 
-    new = malloc(sizeof(t_stacka));
+    new = malloc(sizeof(t_stack));
     if (!new)
         return (NULL);
     new->countent = content;
@@ -24,19 +24,7 @@ t_stacka *ft_lstnew(int *content)
     return (new);
 }
 
-t_stackb *ft_lstnew_1(int *content)
-{
-    t_stackb *new;
-
-    new = malloc(sizeof(t_stackb));
-    if (!new)
-        return (NULL);
-    new->countent = content;
-    new->next = NULL;
-    return (new);
-}
-
-t_stacka	*ft_lstlast(t_stacka *lst)
+t_stack	*ft_lstlast(t_stack *lst)
 {
 	if (lst == NULL)
 		return (NULL);
@@ -45,9 +33,9 @@ t_stacka	*ft_lstlast(t_stacka *lst)
 	return (lst);
 }
 
-void ft_lstadd_back(t_stacka **lst, t_stacka *new)
+void ft_lstadd_back(t_stack **lst, t_stack *new)
 {
-    t_stacka *tmp;
+    t_stack *tmp;
     
     if (!lst || !new)
         return ;
@@ -60,7 +48,7 @@ void ft_lstadd_back(t_stacka **lst, t_stacka *new)
     tmp->next = new;
 }
 
-void	ft_lstdelone(t_stacka *lst)
+void	ft_lstdelone(t_stack *lst)
 {
     if (lst == NULL)
         return ;
@@ -69,9 +57,9 @@ void	ft_lstdelone(t_stacka *lst)
 }
 
 
-void ft_lstclear(t_stacka **lst)
+void ft_lstclear(t_stack **lst)
 {
-    t_stacka *tmp;
+    t_stack *tmp;
         
     if (!lst)
         return ;

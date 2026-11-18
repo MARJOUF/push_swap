@@ -6,13 +6,13 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 10:28:39 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 10:39:17 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/18 10:15:32 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_push_swap.h"
 
-void ft_strategy(t_stacka *head)
+void ft_strategy(t_stack *head)
 {
     t_st *strategy;
     
