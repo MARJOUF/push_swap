@@ -1,23 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*   max.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/03 13:54:31 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/04 13:09:43 by akmarjou         ###   ########.fr       */
+/*   Created: 2026/11/17 14:10:31 by ihhaioue          #+#    #+#             */
+/*   Updated: 2026/11/17 14:15:19 by ihhaioue         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
-
-size_t	ft_strlen(const char *s)
+int	max(int a, int b)
 {
-	size_t	i;
-
-	i = 0;
-	while (s[i] != '\0')
-		i++;
-	return (i);
+	if (a > b)
+		return (a);
+	else
+		return (b);
 }

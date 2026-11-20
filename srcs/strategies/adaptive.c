@@ -1,18 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strategy_simple.c                               :+:      :+:    :+:   */
+/*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/17 10:37:34 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/17 10:38:39 by akmarjou         ###   ########.fr       */
+/*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
+/*   Updated: 2026/11/10 12:59:27 by ihhaioue         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_push_swap.h"
+#include "../../push_swap.h"
 
-void ft_strategy_simple(t_stacka *head)
+void	adaptive_sort(t_stack *a, t_stack *b, double disorder)
 {
-    
+	if (!a || !a->top)
+		return ;
+	if (disorder < 0.2)
+		simple_sort(a, b);
+	else if (disorder < 0.5)
+		medium_sort(a, b);
+	else
+		complex_sort(a, b);
 }

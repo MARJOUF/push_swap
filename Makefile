@@ -1,31 +1,62 @@
-NAME = push_swap.a
+NAME = push_swap
+BONUS_NAME = checker
+
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRCS = ft_push_swap.c ft_linking.c ft_get_nmbr.c \
-	ft_validation.c ft_split_the_argm.c \
-	ft_printf/ft_printf.c ft_printf/ft_base.c ft_printf/ft_format_handel.c \
-	ft_printf/ft_itoa.c ft_printf/ft_itoaf.c \
-	ft_printf/ft_putchar.c ft_printf/ft_putstr.c \
-	ft_printf/ft_strlen.c \
-	operation/ft_operation_1.c operation/ft_operation_stacks_size.c \
-	operation/ft_operation_2.c operation/ft_operation_3.c
 
-OBJ = $(SRCS:.c=.o)
+INCLUDES = -I.
 
-all:$(NAME)
+SRCS = srcs/main.c \
+       srcs/analysis/disorder.c \
+       srcs/analysis/rank.c \
+       srcs/benchmark/benchmark.c \
+       srcs/benchmark/bench_utils.c \
+       srcs/benchmark/operation_count.c \
+       srcs/operations/push.c \
+       srcs/operations/reverse_rotate.c \
+       srcs/operations/rotate.c \
+       srcs/operations/swap.c \
+       srcs/parsing/parse_args.c \
+       srcs/parsing/parse_numbers.c \
+       srcs/parsing/parse_utils.c \
+       srcs/parsing/split.c \
+       srcs/parsing/validate_input.c \
+       srcs/stack/stack_check.c \
+       srcs/stack/stack_init.c \
+       srcs/stack/stack_node.c \
+       srcs/stack/stack_utils.c \
+       srcs/strategies/adaptive.c \
+       srcs/strategies/complex.c \
+       srcs/strategies/complex_utils.c \
+       srcs/strategies/max.c \
+       srcs/strategies/medium.c \
+       srcs/strategies/simple.c \
+       srcs/strategies/strategy_select.c
 
-$(NAME): $(OBJ)
-	ar rcs $(NAME) $(OBJ)
+BONUS_SRCS = bonus/checker.c
 
-%.o:%.c ft_push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+OBJS = $(SRCS:.c=.o)
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
+
+%.o: %.c push_swap.h
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJS) $(BONUS_OBJS)
 
-fclean:clean
-	rm -f $(NAME)
+fclean: clean
+	rm -f $(NAME) $(BONUS_NAME)
 
-re:fclean all
+re: fclean all
 
-.PHONY:clean
+.PHONY: all bonus clean fclean re

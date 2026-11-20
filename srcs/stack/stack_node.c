@@ -1,19 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_operation_3.c                                   :+:      :+:    :+:   */
+/*   stack_node.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 15:11:58 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/18 15:13:06 by akmarjou         ###   ########.fr       */
+/*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
+/*   Updated: 2026/11/11 17:51:04 by ihhaioue         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ft_push_swap.h"
+#include "../../push_swap.h"
 
-void ft_operation_rrr(t_stack **stacka, t_stack **stackb)
+t_node	*create_node(int value)
 {
-    ft_operation_rra(stacka);
-    ft_operation_rrb(stackb);
+	t_node	*node;
+
+	node = malloc(sizeof(t_node));
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->rank = -1;
+	node->next = node;
+	node->prev = node;
+	return (node);
 }
