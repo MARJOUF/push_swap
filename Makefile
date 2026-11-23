@@ -1,9 +1,9 @@
+
 NAME = push_swap
 BONUS_NAME = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-
 INCLUDES = -I.
 
 SRCS = srcs/main.c \
@@ -33,7 +33,15 @@ SRCS = srcs/main.c \
        srcs/strategies/simple.c \
        srcs/strategies/strategy_select.c
 
-BONUS_SRCS = bonus/checker.c
+BONUS_SRCS = bonus/checker.c \
+       bonus/ft_atoi_safe.c \
+       bonus/ft_get_nmbr.c \
+       bonus/ft_get_split.c \
+       bonus/lists/ft_add_nodes.c \
+       bonus/lists/ft_list_utils.c \
+       bonus/lists/zero_lyk/zero.c \
+       bonus/operations/ft_push.c \
+       bonus/operations/ft_swap.c
 
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS_SRCS:.c=.o)
@@ -48,7 +56,7 @@ bonus: $(BONUS_NAME)
 $(BONUS_NAME): $(BONUS_OBJS)
 	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
 
-%.o: %.c push_swap.h
+%.o: %.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:

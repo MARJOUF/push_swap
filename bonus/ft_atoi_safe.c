@@ -19,10 +19,7 @@ int ft_atoi_over(char *str, int i, long *result, int sign)
         i++;
     }
     if (ft_isdigit(str[i]) == 0 && str[i] != '\0')
-    {
-        printf("hello\n");
         return (0);
-    }
     return (1);
 }
 
