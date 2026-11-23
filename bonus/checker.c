@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
-/*   Updated: 2026/11/23 15:43:04 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/23 19:54:09 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ int main(int ac, char *av[])
     if (ac > 1)
     {
         ft_get_split(ac, av, &stacka);
-        sa(&stacka);
+        ft_result(&stacka, &stackb);
     }
     return (1);
 }

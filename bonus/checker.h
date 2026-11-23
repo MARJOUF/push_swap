@@ -34,7 +34,33 @@ void pa(t_stack *stacka, t_stack *stackb);
 void pb(t_stack *stacka, t_stack *stackb);
 void sb(t_stack *stackb);
 void sa(t_stack *stacka);
+void ss(t_stack *stacka, t_stack *stackb);
+void ra(t_stack *stacka);
+void rb(t_stack *stackb);
+void rr(t_stack *stacka, t_stack *stackb);
+void rra(t_stack *stacka);
+void rrb(t_stack *stackb);
+void rrr(t_stack *stacka, t_stack *stackb);
 
+////////////////////////////////////////////////////////////////
 
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 4
+# endif
+
+char	*get_next_line(int fd);
+char	*ft_join(char *stash, char *buffer);
+char	*ft_get_read(char *stash, int fd, ssize_t *a);
+char	*ft_get_one_line(char *stash);
+char	*ft_free1(char *stash);
+char	*ft_get_new_stash(char *stash);
+char	*ft_strchr(char *str, char c);
+int		ft_get_strline(char *str);
+char	*ft_get_join(char *s1, char *s2);
+/////////////////////////////////////////
+
+int ft_take_operetions(char *str, t_stack *stacka, t_stack *stackb);
+int ft_check_sorted(t_stack *stacka);
+int ft_result(t_stack *stacka, t_stack *stackb);
 
 #endif

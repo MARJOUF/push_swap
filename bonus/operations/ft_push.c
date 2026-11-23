@@ -1,4 +1,14 @@
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_push.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/23 19:59:51 by akmarjou          #+#    #+#             */
+/*   Updated: 2026/11/23 19:59:53 by akmarjou         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../checker.h"
 
@@ -53,29 +63,24 @@ static void atache_node(t_node *new_node, t_stack *dest)
     }
 }
 
-static int push(t_stack *src, t_stack *dest)
+static void push(t_stack *src, t_stack *dest)
 {
     t_node *new_node;
 
     if (!src || !dest || !src->top)
-        return (0);
+        return ;
     new_node = detache_node(src);
     if (!new_node)
-        return (0);
+        return ;
     atache_node(new_node, dest);
-    return (1);
 }
+
 void pa(t_stack *stacka, t_stack *stackb)
 {
-    if (push(stackb, stacka) == 1)
-    {
-        write(1, "pa\n", 3);
-    }
+    push(stackb, stacka);
 }
 void pb(t_stack *stacka, t_stack *stackb)
 {
-    if (push(stacka, stackb) == 1)
-    {
-        write(1, "pb\n", 3);
-    }
+    push(stacka, stackb);
 }
+

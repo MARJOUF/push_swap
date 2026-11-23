@@ -37,11 +37,18 @@ BONUS_SRCS = bonus/checker.c \
        bonus/ft_atoi_safe.c \
        bonus/ft_get_nmbr.c \
        bonus/ft_get_split.c \
+       bonus/ft_result.c \
        bonus/lists/ft_add_nodes.c \
        bonus/lists/ft_list_utils.c \
        bonus/lists/zero_lyk/zero.c \
        bonus/operations/ft_push.c \
-       bonus/operations/ft_swap.c
+       bonus/operations/ft_swap.c \
+       bonus/operations/ft_rotate.c \
+       bonus/operations/ft_reverse_rotate.c \
+       bonus/get_operation_line/get_next_line_utils.c \
+       bonus/get_operation_line/get_next_line.c \
+       bonus/take_operetion/ft_opretions.c \
+       bonus/take_operetion/ft_check_sorted.c
 
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS_SRCS:.c=.o)

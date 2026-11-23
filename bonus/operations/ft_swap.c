@@ -1,15 +1,25 @@
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_swap.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/23 20:00:06 by akmarjou          #+#    #+#             */
+/*   Updated: 2026/11/23 20:00:08 by akmarjou         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../checker.h"
 
-static int swap(t_stack *stack)
+static void swap(t_stack *stack)
 {
     t_node *tmp;
 
     if (!stack)
-        return (0);
+        return ;
     if (stack->count < 1)
-        return (0);
+        return ;
     tmp = stack->top->next;
     if (stack->count > 1)
     {
@@ -21,16 +31,18 @@ static int swap(t_stack *stack)
         stack->top->prev = tmp;
         stack->top = tmp;
     }
-    return (1);
 }
 
 void sb(t_stack *stackb)
 {
-    if (swap(stackb) == 1)
-        write(1, "sb\n",3);
+    swap(stackb);
 }
 void sa(t_stack *stacka)
 {
-    if (swap(stacka) == 1)
-        write(1, "sa\n",3);
+    swap(stacka);
+}
+void ss(t_stack *stacka, t_stack *stackb)
+{
+    swap(stackb);
+    swap(stacka);
 }
