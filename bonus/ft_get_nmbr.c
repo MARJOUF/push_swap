@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:00:39 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/23 20:00:40 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/24 11:55:14 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,7 @@ void ft_chackedup(t_stack *stacka)
         {
             if (tmp->value == help->value)
             {
-                write(1, "Error", 5);
-                free(help);
+                write(1, "Error\n", 6);
                 return (free_stack(stacka));
             }
             tmp = tmp->next;
@@ -63,6 +62,7 @@ int ft_get_nmbrs(char ***arr, int j, int *value, t_stack *stacka)
         }
         i++;
     }
+    free(value);
     ft_free_arr(arr, j);
     ft_chackedup(stacka);
     return (0);
