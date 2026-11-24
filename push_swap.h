@@ -6,7 +6,7 @@
 /*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
-/*   Updated: 2026/11/20 19:46:13 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/24 12:20:13 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ typedef struct s_node
 	struct s_node	*prev;
 }					t_node;
 
-typedef struct s_bench // operations count;
+typedef struct s_bench
 {
 	int				sa;
 	int				sb;
@@ -40,14 +40,14 @@ typedef struct s_bench // operations count;
 	int				rrr;
 }					t_bench;
 
-typedef struct s_stack // the stack it contains the top node and the size of the stack and a pointer to the bench struct
+typedef struct s_stack
 {
 	t_node			*top;
 	int				size;
 	t_bench			*bench;
 }					t_stack;
 
-typedef enum e_strategy // the 4 given algoeithms
+typedef enum e_strategy
 {
 	simple,
 	medium,
@@ -55,26 +55,26 @@ typedef enum e_strategy // the 4 given algoeithms
 	adaptive
 }					t_strategy;
 
-typedef struct s_config // the config contains the strategie selected and if the bench is on it = 1 else = 0
+typedef struct s_config
 {
 	t_strategy		strategy;
 	int				bench;
 }					t_config;
 
-typedef struct s_strategy_map // to check the strategi that we get from input 
+typedef struct s_strategy_map
 {
 	char			*flag;
 	t_strategy		strategy;
 }					t_strategy_map;
 
-typedef struct s_parse // struct containing the selected config // an array of pointers to char to store wach argument 
+typedef struct s_parse
 {
 	t_config		config;
-	char			**numbers; // 12 34 56 66 0 0 0 0
-	int				count; // 4
+	char			**numbers;
+	int				count;
 }					t_parse;
 
-typedef enum e_flag_result // a struct used to inform our program about the flags state
+typedef enum e_flag_result
 {
 	not_flag,
 	flag_ok,
