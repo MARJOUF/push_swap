@@ -26,12 +26,10 @@ SRCS = srcs/main.c \
        srcs/stack/stack_node.c \
        srcs/stack/stack_utils.c \
        srcs/strategies/adaptive.c \
-       srcs/strategies/complex.c \
-       srcs/strategies/complex_utils.c \
-       srcs/strategies/max.c \
        srcs/strategies/medium.c \
        srcs/strategies/simple.c \
-       srcs/strategies/strategy_select.c
+       srcs/strategies/strategy_select.c \
+       srcs/strategies/radix.c
 
 BONUS_SRCS = bonus/checker.c \
        bonus/ft_atoi_safe.c \

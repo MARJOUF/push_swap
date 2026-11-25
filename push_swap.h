@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
-/*   Updated: 2026/11/24 12:20:13 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/25 11:13:14 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,5 +133,8 @@ void				print_strategy(t_parse *data);
 void				print_total_operations(t_stack *stack);
 void				sa_to_rrr(t_stack *stack);
 void				benchmark(t_stack *stack, t_parse *data, double disorder);
+
+////////////////////////////////////////////////////
+void				radix(t_stack *stacka, t_stack *stackb);
 
 #endif

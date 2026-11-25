@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   strategy_select.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
-/*   Updated: 2026/11/10 13:04:10 by ihhaioue         ###   ########.fr       */
+/*   Updated: 2026/11/25 15:14:18 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,5 @@ void	strategy_select(t_stack *a, t_stack *b, t_parse *data, double disorder)
 	else if (data->config.strategy == medium)
 		medium_sort(a, b);
 	else
-		complex_sort(a, b);
+		radix(a, b);
 }
