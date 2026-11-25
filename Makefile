@@ -29,7 +29,7 @@ SRCS = srcs/main.c \
        srcs/strategies/medium.c \
        srcs/strategies/simple.c \
        srcs/strategies/strategy_select.c \
-       srcs/strategies/radix.c
+       srcs/strategies/complex.c
 
 BONUS_SRCS = bonus/checker.c \
        bonus/ft_atoi_safe.c \

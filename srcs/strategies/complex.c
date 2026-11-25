@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   radix.c                                            :+:      :+:    :+:   */
+/*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:10:01 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/25 16:20:10 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/25 16:34:56 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,30 +25,7 @@ static int	find_steps(int top_rank)
 	return (bits);
 }
 
-static int	is_sortd(t_stack *stacka)
-{
-	t_node	*crnt;
-	int		i;
-	int		sortd;
-
-	sortd = 0;
-	crnt = stacka->top;
-	i = 0;
-	while (i < stacka->size - 1)
-	{
-		if (crnt->value > crnt->next->value)
-			return (0);
-		else
-			sortd++;
-		crnt = crnt->next;
-		i++;
-	}
-	if (sortd == stacka->size)
-		return (1);
-	return (1);
-}
-
-static int	sort(int sheft, t_stack *stacka, t_stack *stackb)
+static void	sort(int sheft, t_stack *stacka, t_stack *stackb)
 {
 	int	rank;
 	int	size;
@@ -58,8 +35,8 @@ static int	sort(int sheft, t_stack *stacka, t_stack *stackb)
 	size = stacka->size;
 	while (j < size)
 	{
-		if (stackb->top == NULL && is_sortd(stacka) == 1)
-			return (1);
+		if (is_sorted(stacka))
+			break ;
 		rank = stacka->top->rank;
 		if (rank & (1 << sheft))
 			ra(stacka);
@@ -74,10 +51,9 @@ static int	sort(int sheft, t_stack *stacka, t_stack *stackb)
 		pa(stacka, stackb);
 		j++;
 	}
-	return (0);
 }
 
-void	radix(t_stack *stacka, t_stack *stackb)
+void	complex_sort(t_stack *stacka, t_stack *stackb)
 {
 	int	top_rank;
 	int	step;
@@ -90,9 +66,8 @@ void	radix(t_stack *stacka, t_stack *stackb)
 	sheft = 0;
 	while (sheft < step)
 	{
-		if (sort(sheft, stacka, stackb) == 1)
-			break ;
-		if (is_sortd(stacka) == 1)
+		sort(sheft, stacka, stackb);
+		if (is_sorted(stacka) == 1)
 			break ;
 		sheft++;
 	}

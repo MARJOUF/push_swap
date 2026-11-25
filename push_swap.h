@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
-/*   Updated: 2026/11/25 11:13:14 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/25 16:36:33 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,13 +81,6 @@ typedef enum e_flag_result
 	flag_error
 }					t_flag_result;
 
-typedef struct s_position
-{
-	int				a_index;
-	int				b_index;
-	int				combination;
-}					t_position;
-
 void				pa(t_stack *a, t_stack *b);
 void				pb(t_stack *a, t_stack *b);
 void				sa(t_stack *a);
@@ -113,16 +106,6 @@ void				free_parse(t_parse *data);
 void				assign_ranks(t_stack *stack);
 void				simple_sort(t_stack *a, t_stack *b);
 void				medium_sort(t_stack *a, t_stack *b);
-int					largest_rank_index(t_stack *stack);
-void				calculate_costs(t_stack *a, t_stack *b, t_position pos,
-						int costs[4]);
-int					find_cheapest_cost(int costs[4]);
-int					find_best_position(t_stack *a, t_stack *b,
-						t_position *best_pos);
-int					max(int a, int b);
-void				bring_largestrnk_top(t_stack *b);
-int					target_rank_index(t_stack *stack, int rank);
-void				complex_sort(t_stack *a, t_stack *b);
 void				adaptive_sort(t_stack *a, t_stack *b, double disorder);
 void				strategy_select(t_stack *a, t_stack *b, t_parse *data,
 						double disorder);
@@ -133,8 +116,6 @@ void				print_strategy(t_parse *data);
 void				print_total_operations(t_stack *stack);
 void				sa_to_rrr(t_stack *stack);
 void				benchmark(t_stack *stack, t_parse *data, double disorder);
-
-////////////////////////////////////////////////////
-void				radix(t_stack *stacka, t_stack *stackb);
+void				complex_sort(t_stack *stacka, t_stack *stackb);
 
 #endif
