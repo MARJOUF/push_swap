@@ -6,13 +6,13 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:00:39 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/24 11:55:14 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/25 16:48:00 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-void	ft_chackedup(t_stack *stacka)
+void	ft_checkdup(t_stack *stacka)
 {
 	t_node	*help;
 	t_node	*tmp;
@@ -64,6 +64,6 @@ int	ft_get_nmbrs(char ***arr, int j, int *value, t_stack *stacka)
 	}
 	free(value);
 	ft_free_arr(arr, j);
-	ft_chackedup(stacka);
+	ft_checkdup(stacka);
 	return (0);
 }

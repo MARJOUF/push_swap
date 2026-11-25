@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:07:29 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/24 12:10:08 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/25 16:46:46 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	ft_free_arr(char ***arr, int j)
 	return (1);
 }
 
-static int	ft_chacke_nmbr(char ***arr, int j, t_stack *stacka)
+static int	ft_check_nmbr(char ***arr, int j, t_stack *stacka)
 {
 	int	*value;
 
@@ -75,7 +75,7 @@ static int	ft_get_split(int ac, char *av[], t_stack *stacka)
 		j++;
 		i++;
 	}
-	ft_chacke_nmbr(arr, j, stacka);
+	ft_check_nmbr(arr, j, stacka);
 	return (1);
 }
 
