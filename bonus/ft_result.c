@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:51:11 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/25 15:03:34 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/25 18:33:18 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static int	ft_free(t_stack *stacka, t_stack *stackb, char *operetion)
 {
 	free(operetion);
-	write(1, "Error\n", 6);
+	write(2, "Error\n", 6);
 	free_stack(stacka);
 	free_stack(stackb);
 	return (1);

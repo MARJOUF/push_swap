@@ -6,7 +6,7 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 12:07:29 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/25 16:46:46 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/25 18:33:38 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,14 +62,14 @@ static int	ft_get_split(int ac, char *av[], t_stack *stacka)
 	j = 0;
 	arr = malloc(sizeof(char **) * ac);
 	if (!arr)
-		return (write(1, "Error\n", 6));
+		return (write(2, "Error\n", 6));
 	while (i <= ac)
 	{
 		arr[j] = ft_split(av[i], ' ');
 		if (!arr[j] || !arr[j][0])
 		{
 			ft_free(arr[j]);
-			write(1, "Error\n", 6);
+			write(2, "Error\n", 6);
 			return (ft_free_arr(arr, j));
 		}
 		j++;
