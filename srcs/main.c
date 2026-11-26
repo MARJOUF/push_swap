@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
-/*   Updated: 2026/11/10 12:59:27 by ihhaioue         ###   ########.fr       */
+/*   Updated: 2026/11/26 11:22:08 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,9 @@ void	the_party(t_stack *a, t_stack *b, t_parse *data)
 
 	if (is_sorted(a))
 	{
+		disorder = 0;
+		if (data->config.bench)
+			benchmark(a, data, disorder);
 		free_stack(a);
 		free_parse(data);
 		return ;

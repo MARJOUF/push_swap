@@ -44,13 +44,8 @@ static void	sort(int sheft, t_stack *stacka, t_stack *stackb)
 			pb(stacka, stackb);
 		j++;
 	}
-	size = stackb->size;
-	j = 0;
-	while (j < size)
-	{
+	while (stackb->size)
 		pa(stacka, stackb);
-		j++;
-	}
 }
 
 void	complex_sort(t_stack *stacka, t_stack *stackb)

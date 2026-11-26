@@ -73,6 +73,8 @@ void	simple_sort(t_stack *a, t_stack *b)
 		if (index == -1)
 			return ;
 		bring_to_top(a, index);
+		if (is_sorted(a))
+			break ;
 		pb(a, b);
 		i++;
 	}

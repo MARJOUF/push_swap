@@ -15,39 +15,41 @@
 static int	get_chunk_size(int size)
 {
 	int	i;
+	int	chunk_size;
 
 	if (size <= 0)
 		return (0);
 	i = 1;
 	while (i <= size / i)
 		i++;
-	return (i - 1);
+	chunk_size = i - 1;
+	return (chunk_size);
 }
 
 static void	push_chunk(t_stack *a, t_stack *b, int min_rank, int max_rank)
 {
-	int	i;
-	int	size;
+	int	chunk_count;
 	int	rank;
 	int	middle;
+	int	pushed;
 
 	if (!a || !a->top || !b)
 		return ;
-	i = 0;
-	size = a->size;
 	middle = (min_rank + max_rank) / 2;
-	while (i < size)
+	chunk_count = max_rank - min_rank + 1;
+	pushed = 0;
+	while (pushed < chunk_count)
 	{
 		if (a->top->rank >= min_rank && a->top->rank <= max_rank)
 		{
 			rank = a->top->rank;
 			pb(a, b);
+			pushed++;
 			if (rank <= middle)
 				rb(b);
 		}
 		else
 			ra(a);
-		i++;
 	}
 }
 

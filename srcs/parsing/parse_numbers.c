@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_numbers.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ihhaioue <ihhaioue@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:59:27 by ihhaioue          #+#    #+#             */
-/*   Updated: 2026/11/10 12:59:27 by ihhaioue         ###   ########.fr       */
+/*   Updated: 2026/11/26 13:31:17 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,11 @@ int	handle_numbers(char *arg, t_parse *data, int *capacity)
 	int		i;
 
 	tokens = ft_split(arg);
-	if (!tokens)
+	if (!tokens || !tokens[0])
+	{
+		free(tokens);
 		return (0);
+	}
 	i = 0;
 	while (tokens[i])
 	{
