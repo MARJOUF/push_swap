@@ -6,11 +6,11 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:51:11 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/25 18:30:36 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/27 16:20:53 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker.h"
+#include "../checker.h"
 
 static int	ft_free(t_stack *stacka, t_stack *stackb, char *operetion)
 {

@@ -32,10 +32,10 @@ SRCS = srcs/main.c \
        srcs/strategies/complex.c
 
 BONUS_SRCS = bonus/checker.c \
-       bonus/ft_atoi_safe.c \
-       bonus/ft_get_nmbr.c \
-       bonus/ft_get_split.c \
-       bonus/ft_result.c \
+       bonus/parsing/ft_atoi_safe.c \
+       bonus/parsing/ft_get_nmbr.c \
+       bonus/parsing/ft_get_split.c \
+       bonus/take_operetion/ft_result.c \
        bonus/lists/ft_add_nodes.c \
        bonus/lists/ft_list_utils.c \
        bonus/lists/zero_lyk/zero.c \

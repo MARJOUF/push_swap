@@ -6,11 +6,11 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:00:39 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/25 18:30:22 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/27 16:19:46 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker.h"
+#include "../checker.h"
 
 void	ft_checkdup(t_stack *stacka)
 {

@@ -6,11 +6,11 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:00:43 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/24 11:01:26 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/27 16:19:49 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker.h"
+#include "../checker.h"
 
 static int	ft_calcul_count_of_character(char const *s, char c)
 {

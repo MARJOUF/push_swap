@@ -6,11 +6,11 @@
 /*   By: akmarjou <akmarjou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:00:31 by akmarjou          #+#    #+#             */
-/*   Updated: 2026/11/24 10:03:16 by akmarjou         ###   ########.fr       */
+/*   Updated: 2026/11/27 16:19:43 by akmarjou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker.h"
+#include "../checker.h"
 
 int	ft_isdigit(int c)
 {
